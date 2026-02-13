@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://upload.wikimedia.org/wikipedia/commons/4/45/Gemini_language_model_logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditoría Digital de Sitios Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Poppins', sans-serif;
+      }
+      
+      /* Print Footer hidden on screen */
+      .print-footer {
+          display: none;
+      }
+
+      @media print {
+        /* 1. Set clean physical margins for the paper */
+        @page {
+          size: landscape;
+          margin: 10mm; /* Standard 1cm margin all around */
+        }
+
+        /* 2. Reset HTML/Body to allow flow */
+        html, body {
+          background-color: white;
+          margin: 0;
+          padding: 0;
+          width: 100%;
+        }
+
+        /* 3. Hide UI */
+        .no-print, nav, button, input {
+          display: none !important;
+        }
+
+        /* 4. Ensure the report container uses available space */
+        #root {
+          width: 100%;
+        }
+
+        .print-container {
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important; /* Content flows inside the @page margin */
+        }
+
+        /* 5. Graphic fidelity */
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        
+        /* Force visibility to prevent clipping of long tables */
+        *, *::before, *::after {
+            overflow: visible !important;
+        }
+        
+        /* 6. Text Contrast Enhancements for Print */
+        p, h1, h2, h3, h4, h5, h6, span, div {
+             color: #000;
+        }
+        .text-white { color: #fff !important; }
+        .text-emerald-700 { color: #047857 !important; }
+        .text-amber-700 { color: #b45309 !important; }
+        .text-rose-700 { color: #be123c !important; }
+        
+        /* 7. Footer */
+        .print-footer {
+            display: flex !important;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            justify-content: center;
+            align-items: center;
+            font-size: 8px;
+            color: #94a3b8 !important;
+            background-color: white;
+            border-top: 1px solid #e2e8f0;
+            z-index: 9999;
+        }
+
+        /* 8. Pagination Control */
+        .page-break-after {
+            break-after: page;
+        }
+        .page-break-inside-avoid {
+            break-inside: avoid;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+    "html-to-image": "https://esm.sh/html-to-image@^1.11.11",
+    "jspdf": "https://esm.sh/jspdf@2.5.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-50 text-slate-800 antialiased">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
